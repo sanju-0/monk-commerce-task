@@ -1,3 +1,131 @@
+# Product Bundle Builder (Frontend Task)
+
+This project implements an offer funnel interface for an e-commerce store owner, allowing them to create and manage a bundle of products with variant-level configuration and discounts.
+
+The implementation closely follows the provided Figma designs and task requirements, with a focus on clean UX, scalability, and maintainable code.
+
+---
+
+## 🚀 Features Implemented
+
+- Add and manage up to 4 bundle products
+- Product picker dialog with:
+  - Search functionality
+  - Product-level and variant-level selection
+  - Edit mode with pre-selected values
+  - Prevention of duplicate product selection
+- Scroll-based pagination in the product picker (10 items per load)
+- Drag-and-drop reordering for:
+  - Products
+  - Variants (via drag handle only)
+- Product-level discounts with:
+  - Flat (₹) and Percentage (%) options
+  - Conditional UI (shown only after user action)
+- Variant-level discounts:
+  - Inherit product discount by default
+  - Allow independent override per variant
+- Show / Hide variants functionality
+- Clean, responsive UI aligned with the provided designs
+
+---
+
+## 🧠 Thought Process & Approach
+
+### 1. Component-Based Architecture
+I followed a component-driven approach by breaking the UI into small, reusable components, such as:
+
+- Product List
+- Product Row
+- Variant List
+- Product Picker Modal
+- Discount Input
+
+The product list state is maintained at the page level, making it the single source of truth.
+All updates (editing products, reordering, discounts, variants) flow top-down via props, ensuring predictable data flow and avoiding duplicated or conflicting state.
+
+This approach keeps the application logic easy to reason about and simplifies future enhancements.
+
+---
+
+### 2. Product & Variant Data Modeling
+
+Products are represented as structured objects containing:
+- Product details
+- Selected variants
+- Discount configuration
+- UI flags (e.g. show/hide variants, discount enabled)
+
+Variants are nested within products and maintain their own discount configuration.
+
+This structure closely mirrors real-world e-commerce systems and allows:
+- Easy propagation of product-level discounts to variants
+- Independent customization at the variant level
+- Clean separation between data and UI logic
+
+---
+
+### 3. Product Picker Design
+
+The product picker is implemented as a modal dialog that fetches and displays products from the store.
+
+Key design decisions:
+- A temporary local selection state is used inside the picker so changes are applied only after confirmation.
+- When editing an existing product, the picker is pre-filled with previously selected products and variants to ensure a smooth user experience.
+- Products already added to the bundle are disabled to prevent duplicates, as per the task requirements.
+
+---
+
+### 4. Pagination (Scroll-Based)
+
+Scroll-based pagination is implemented in the product picker:
+- Initially, only 10 products are rendered.
+- As the user scrolls to the bottom, the next 10 products are loaded automatically.
+
+This approach was chosen because:
+- It matches modern UX patterns
+- Prevents unnecessary rendering of large lists
+- Keeps the interface responsive without backend complexity
+
+---
+
+### 5. Drag & Drop Reordering
+
+Drag-and-drop functionality is implemented using **Framer Motion’s `Reorder` API**.
+
+Key considerations:
+- Reordering is handled at the list level for clarity and simplicity.
+- Only a dedicated drag handle (☰ icon) triggers dragging using `useDragControls`.
+- Full-row dragging is disabled to prevent accidental reordering when interacting with inputs or buttons.
+
+This ensures a controlled and intuitive reordering experience.
+
+---
+
+### 6. Discount Handling (Product & Variant Level)
+
+Discounts are modeled as structured objects containing a value and a type (Flat or Percentage).
+
+Design choices:
+- The UI initially shows only an “Add Discount” button to keep the interface clean.
+- Discount inputs appear only after explicit user action.
+- Product-level discounts automatically apply to selected variants.
+- Variants can override the product discount if needed.
+- Variant discount UI is displayed only when the product discount is enabled.
+
+This design balances flexibility with clarity and avoids unnecessary UI clutter.
+
+---
+
+### 7. UX & Edge Case Handling
+
+Special attention was given to edge cases and usability:
+- Automatically adding a new empty product row once a product is selected (up to the maximum limit)
+- Preventing duplicate product selection
+- Conditional rendering of controls based on user actions
+- Defensive checks to avoid runtime errors when data is incomplete
+
+---
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
@@ -13,58 +141,3 @@ Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
 The page will reload when you make changes.\
 You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
