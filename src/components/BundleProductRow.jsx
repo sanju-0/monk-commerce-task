@@ -14,7 +14,7 @@ const BundleProductRow = ({
   onAddDiscount,
   onDiscountChange,
 }) => {
-  const hasMultipleVariants = product.variants?.length > 1;
+  const hasMultipleVariants = product.variants?.length > 0;
   return (
     <>
       <Reorder.Item value={product} dragListener={false}>
